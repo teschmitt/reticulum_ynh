@@ -1,0 +1,46 @@
+packaging_format = 2
+
+id = "reticulum"
+name = "Reticulum Network Stack"
+description.en = "The cryptography-based networking stack for building unstoppable networks with LoRa, Packet Radio, WiFi and everything in between."
+description.fr = "La stack de réseautage basée sur la cryptographie pour construire des réseaux imparables avec LoRa, Packet Radio, WiFi et tout le reste."
+
+version = "1.0.0~ynh1"
+
+maintainers = []
+
+[upstream]
+license = "Reticulum License"
+website = "https://reticulum.network/"
+code = "https://github.com/markqvist/Reticulum/"
+
+[integration]
+yunohost = ">= 11.2.20"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+ldap = "not_relevant"
+sso = "not_relevant"
+disk = "50M"
+ram.build = "50M"
+ram.runtime = "50M"
+
+[resources]
+[resources.sources.main]
+url = "https://github.com/markqvist/Reticulum/releases/download/1.0.0/rns-1.0.0-py3-none-any.whl"
+sha256 = "5a9f18840510b69f89c6706d130177e2843c9e19c774707ae2661030d693dfc1"
+extract = false
+rename = "rns-1.0.0-py3-none-any.whl"
+prefetch = false
+
+autoupdate.strategy = "latest_github_release"
+autoupdate.upstream = "https://github.com/markqvist/Reticulum"
+
+[resources.system_user]
+
+[resources.install_dir]
+
+[resources.permissions]
+
+[resources.apt]
+packages = ["build-essential", "python3-pip", "python3-dev", "python3-venv"]

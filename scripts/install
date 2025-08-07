@@ -1,0 +1,30 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Downloading $app ..."
+ynh_setup_source --dest_dir "$install_dir"
+
+#=================================================
+# INSTALL RETICULUM
+#=================================================
+ynh_script_progression "Installing $app ..."
+
+RNS_VERSION=$(ynh_app_upstream_version)
+ynh_print_info "app: $app"
+ynh_print_info "install_dir: $install_dir"
+ynh_print_info "RNS_VERSION: $RNS_VERSION"
+
+pushd "$install_dir"
+    ynh_exec_as_app python3 -m venv --upgrade "$install_dir/venv"
+    venvpy="$install_dir/venv/bin/python3"
+
+    ynh_exec_as_app "$venvpy" -m pip install --upgrade setuptools wheel
+    ynh_exec_as_app "$venvpy" -m pip install rns-$RNS_VERSION-py3-none-any.whl
+
+    ynh_safe_rm "$install_dir/.cache/pip"
+    # ynh_safe_rm "$install_dir/rns-$RNS_VERSION-py3-none-any.whl"
+popd
+
+ynh_script_progression "Installation of $app completed" --last
